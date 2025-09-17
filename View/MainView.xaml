@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ConversorTemperaturaMVVM.View.MainView"
+             Title="MainView">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*">
+           
+            <!-- Linha 0: "Celsius:" e caixa de texto para digitar -->
+            <Label Text="Celsius:" 
+               FontSize="Medium"
+               FontAttributes="Bold"
+               Grid.Row="0" Grid.Column="0"
+               VerticalOptions="Center" />
+            <Entry Placeholder="Digite a temperatura"
+               Keyboard="Numeric"
+               WidthRequest="165"
+               HorizontalOptions="Start"
+               Text="{Binding Celsius, Mode=TwoWay}"
+               Grid.Row="0" Grid.Column="1"/>
+            
+            <!-- Linha 1: Botão Converter centralizado -->
+            <Button Text="Converter"
+                Command="{Binding ConvertToFarenheit}"
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                HorizontalOptions="FillAndExpand"
+                WidthRequest="100" />
+           
+            <!-- Linha 2: Caixa de texto somente leitura e botão Limpar lado a lado -->
+            <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="10" HorizontalOptions="Center">
+                <Entry Text="{Binding ConvertToFarenheit}"
+                   IsReadOnly="True"
+                   WidthRequest="1000" />
+                <Button Text="Limpar"
+                    Command="{Binding ClearCommand}"
+                    HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+            
+            <!-- Linha 3: Caixa de texto com a dica -->
+            <HorizontalStackLayout Grid.Row="3" Grid.ColumnSpan="2" Spacing="10" HorizontalOptions="Center">
+                <Label Text="Dica: Utilize vírgula ou ponto para decimais. (Ex: 21,3/21.3)"
+                       TextColor="Gray"/>
+            </HorizontalStackLayout>
+        </Grid>
+    </VerticalStackLayout>
+
+</ContentPage>
